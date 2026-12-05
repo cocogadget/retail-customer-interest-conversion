@@ -139,3 +139,13 @@ The final dashboard summarizes the analysis through four primary KPIs and two su
 - Top Products with Abandoned Interest
 
 The dashboard was designed to move from overall conversion performance to specific areas requiring further investigation.
+
+
+## Reproducing the reported result
+
+1. Use a Databricks SQL workspace with access to the sample catalog `databricks_simulated_retail_customer_data.v01`; the source tables are not distributed in this repository.
+2. Open [the SQL analysis](retail_interest_conversion_analysis.sql). Run the inspection and transformation sections in order and use the final KPI queries to validate the same-order, same-product matches. Use the source catalog referenced in the queries or document any equivalent schema you substituted.
+3. Compare the result with [the dashboard image](retail_interest_conversion_dashboard.png). The PNG is a reference snapshot, not an importable dashboard. On the documented sample, the reconciliation is **7,887 matched + 7,732 unmatched = 15,619 distinct clicked product–order pairs**, with **50.50%** matched. Recheck distinctness after the joins and retain unmapped product IDs rather than silently dropping them.
+4. Record the repository commit, dataset version, SQL warehouse/runtime, and any input changes. Use counts and KPI definitions for comparison rather than expecting identical dashboard formatting.
+
+The unit of analysis is a distinct product–order pair, not a customer or individual click. A match records that the clicked product appears on the same order; it does not establish that the click caused the purchase. An unmatched pair is not proof of cart abandonment or lost revenue.
